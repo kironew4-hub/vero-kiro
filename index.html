@@ -96,37 +96,12 @@
       transform: translateY(0px) scale(0.98);
     }
 
-    /* Wine glass container for music player */
+    /* Wine glass container for music player & countdown */
     .wine-glass-card {
       background: linear-gradient(145deg, rgba(74, 14, 27, 0.88), rgba(44, 7, 16, 0.94));
       border: 1px solid rgba(212, 175, 55, 0.4);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(10px);
-    }
-
-    /* Spinning vinyl record */
-    @keyframes spinVinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .vinyl-disc {
-      background: repeating-radial-gradient(
-        circle at center,
-        #151113 0px,
-        #151113 2px,
-        #261c20 3px,
-        #110d0f 5px
-      );
-      box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.68),
-        inset 0 0 0 2px rgba(212, 175, 55, 0.4);
-      animation: spinVinyl 7s linear infinite;
-      animation-play-state: paused;
-    }
-
-    .vinyl-disc.is-playing {
-      animation-play-state: running;
     }
 
     @keyframes gentleFloat {
@@ -262,7 +237,7 @@
         2027
       </p>
 
-      <!-- 2027 Countdown (Unlocked Preview Mode) -->
+      <!-- 2027 Countdown -->
       <div class="mt-7 w-full max-w-md mx-auto">
         <div id="countdown-2027" class="grid grid-cols-4 gap-2.5 sm:gap-3.5">
           <div class="wine-glass-card rounded-xl py-3 px-2">
@@ -560,7 +535,10 @@
       // Midnight ending December 31, 2026 (start of January 1, 2027)
       const target = new Date('2027-01-01T00:00:00').getTime();
       const overlay = document.getElementById('countdown-lock-overlay');
-      const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
+      const params = new URLSearchParams(window.location.search);
+      const isPreview =
+        params.get('preview') === '1' ||
+        window.location.hash === '#preview';
       const lockEls = {
         days: document.getElementById('lock-days'),
         hours: document.getElementById('lock-hours'),
@@ -619,6 +597,23 @@
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
+
+      // Secret unlock: click "2027" 5 times on the lock screen to preview
+      const lockTitle = overlay ? overlay.querySelector('h1') : null;
+      if (lockTitle) {
+        let tapCount = 0;
+        let tapTimer = null;
+        lockTitle.style.cursor = 'pointer';
+        lockTitle.addEventListener('click', () => {
+          tapCount++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
+          if (tapCount >= 5) {
+            tapCount = 0;
+            unlockSite();
+          }
+        });
+      }
     })();
 
     /* =========================================================================
@@ -701,19 +696,6 @@
         const reader = new FileReader();
         reader.onload = (ev) => callback(ev.target.result);
         reader.readAsDataURL(file);
-      }
-
-      function renderPlaceholderSVG() {
-        return `
-          <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center relative" style="background: linear-gradient(145deg, #4a0e1b 0%, #2c0710 100%);">
-            <div class="absolute inset-2 border border-[#d4af37]/30 rounded-[2px] pointer-events-none"></div>
-            <svg viewBox="0 0 80 80" class="w-14 h-14 text-[#ead07c] opacity-90 mb-2">
-              <circle cx="40" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <path d="M40 52s-14-8.5-14-18.5a7.5 7.5 0 0 1 14-4.2 7.5 7.5 0 0 1 14 4.2C54 43.5 40 52 40 52z" fill="currentColor" opacity="0.88"/>
-            </svg>
-            <span class="mt-1 text-[11px] text-[#fdf6e3]/75 leading-snug">Click or drop photo here</span>
-          </div>
-        `;
       }
 
       function renderGallery() {
