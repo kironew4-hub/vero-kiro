@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Vero — A Keepsake For You</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (Script), Playfair Display (Serif), Montserrat (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --wine-dark: #2c0710;
+      --wine-mid: #4a0e1b;
+      --wine-light: #5c1322;
+      --cream: #fdf6e3;
+      --cream-warm: #f5e9ce;
+      --gold: #d4af37;
+      --gold-soft: #ead07c;
+      --ink: #38151d;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 36%, rgba(142, 32, 54, 0.36) 0%, transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+        linear-gradient(170deg, var(--wine-dark) 0%, var(--wine-mid) 38%, var(--wine-light) 72%, var(--wine-dark) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Confetti & Sparkles overlay */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Cream vintage parchment card */
+    .paper-card {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.1), transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(74, 14, 27, 0.08), transparent 42%),
+        linear-gradient(180deg, #fffaf0 0%, var(--cream) 55%, var(--cream-warm) 100%);
+      color: var(--ink);
+      border: 2px solid rgba(74, 14, 27, 0.38);
+      box-shadow:
+        0 26px 65px rgba(10, 2, 4, 0.58),
+        0 0 0 1px rgba(212, 175, 55, 0.45),
+        inset 0 0 32px rgba(168, 128, 72, 0.14);
+    }
+
+    /* Gold shimmer CTA */
+    .gold-btn {
+      background: linear-gradient(135deg, #c79f28 0%, #f0d780 48%, #b98f21 100%);
+      color: #2c0710;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      filter: brightness(1.05);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Wine glass container for music player */
+    .wine-glass-card {
+      background: linear-gradient(145deg, rgba(74, 14, 27, 0.88), rgba(44, 7, 16, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Spinning vinyl record */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-disc {
+      background: repeating-radial-gradient(
+        circle at center,
+        #151113 0px,
+        #151113 2px,
+        #261c20 3px,
+        #110d0f 5px
+      );
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.68),
+        inset 0 0 0 2px rgba(212, 175, 55, 0.4);
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.is-playing {
+      animation-play-state: running;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Polaroid photo cards */
+    .polaroid {
+      background: #fdfaf2;
+      color: var(--ink);
+      border-radius: 6px;
+      box-shadow:
+        0 18px 40px rgba(8, 2, 3, 0.55),
+        0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 24px 50px rgba(8, 2, 3, 0.68);
+      z-index: 15;
+    }
+
+    .polaroid.drag-over {
+      outline: 3px dashed #d4af37;
+      outline-offset: -4px;
+      transform: scale(1.04) rotate(0deg) !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Countdown lock curtain */
+    #countdown-lock-overlay {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.16) 0%, transparent 50%),
+        linear-gradient(175deg, rgba(44, 7, 16, 0.96) 0%, rgba(74, 14, 27, 0.98) 55%, rgba(34, 5, 12, 0.98) 100%);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d4af37]/30 selection:text-[#fdf6e3] overflow-hidden">
+
+  <!-- Full-screen Golden Sparkles & Confetti Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Countdown Lock Overlay (Locked until Dec 31, 2026 12:00 AM) -->
+  <div
+    id="countdown-lock-overlay"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center px-5 py-10"
+  >
+    <div class="w-full max-w-lg rounded-3xl p-7 sm:p-10 border border-[#d4af37]/45 bg-[#2c0710]/80 shadow-2xl">
+      <p class="uppercase tracking-[0.35em] text-[11px] text-[#ead07c] mb-3">
+        Open Your Gift
+      </p>
+      <h1 class="font-script text-6xl sm:text-7xl text-[#fdf6e3] leading-tight">
+        2027
+      </h1>
+      <p class="font-serif-luxury text-lg sm:text-xl tracking-widest uppercase text-[#ead07c] mt-1">
+        Countdown
+      </p>
+
+      <div id="lock-countdown" class="mt-7 grid grid-cols-4 gap-2.5 sm:gap-3.5">
+        <div class="wine-glass-card rounded-xl py-3 px-2">
+          <div id="lock-days" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Days</div>
+        </div>
+        <div class="wine-glass-card rounded-xl py-3 px-2">
+          <div id="lock-hours" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Hours</div>
+        </div>
+        <div class="wine-glass-card rounded-xl py-3 px-2">
+          <div id="lock-minutes" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Minutes</div>
+        </div>
+        <div class="wine-glass-card rounded-xl py-3 px-2">
+          <div id="lock-seconds" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Seconds</div>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs sm:text-sm text-[#fdf6e3]/80 leading-relaxed">
+        Come back on the night of December 31, at 12.
+      </p>
+    </div>
+  </div>
+
+  <!-- Subtle Unlocked Badge -->
+  <div class="fixed top-4 right-4 z-50">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] tracking-widest uppercase font-medium bg-[#2c0710]/85 text-[#ead07c] border border-[#d4af37]/40 backdrop-blur-md shadow-lg">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      For Vero • 2027
+    </span>
+  </div>
+
+  <!-- Toast Feedback Box (No alert/confirm) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2c0710]/95 text-[#fdf6e3] border border-[#d4af37]/60 text-xs tracking-wide shadow-2xl opacity-0 pointer-events-none translate-y-3"
+  ></div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+    <!-- =========================================================
+         1. HERO SECTION
+         ========================================================= -->
+    <section id="hero" class="min-h-[82vh] flex flex-col items-center justify-center text-center py-16 px-2">
+      <p class="uppercase tracking-[0.38em] text-[11px] sm:text-xs text-[#ead07c] mb-4">
+        A Little Something Waiting For You
+      </p>
+      <h1 class="font-script text-6xl sm:text-8xl text-[#fdf6e3] drop-shadow-[0_6px_24px_rgba(0,0,0,0.5)] leading-tight float-slow">
+        Happy New Year
+      </h1>
+      <p class="font-serif-luxury text-4xl sm:text-6xl font-bold tracking-widest text-[#ead07c] mt-2">
+        2027
+      </p>
+
+      <!-- 2027 Countdown (Unlocked Preview Mode) -->
+      <div class="mt-7 w-full max-w-md mx-auto">
+        <div id="countdown-2027" class="grid grid-cols-4 gap-2.5 sm:gap-3.5">
+          <div class="wine-glass-card rounded-xl py-3 px-2">
+            <div id="cd-days" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Days</div>
+          </div>
+          <div class="wine-glass-card rounded-xl py-3 px-2">
+            <div id="cd-hours" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Hours</div>
+          </div>
+          <div class="wine-glass-card rounded-xl py-3 px-2">
+            <div id="cd-minutes" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Minutes</div>
+          </div>
+          <div class="wine-glass-card rounded-xl py-3 px-2">
+            <div id="cd-seconds" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-[#ead07c]">00</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-[#fdf6e3]/70 mt-0.5">Seconds</div>
+          </div>
+        </div>
+        <p class="mt-2.5 text-[11px] tracking-wide text-[#fdf6e3]/65">
+          Until December 31, 2026 at 12:00 AM (2027) — unlocked for preview
+        </p>
+      </div>
+
+      <p class="mt-5 text-sm sm:text-base text-[#fdf6e3]/80 max-w-md mx-auto leading-relaxed">
+        Every moment, every laugh, and every memory we shared brought us right here — to another year together, Vero.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#letter"
+          class="gold-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase"
+        >
+          <span>Open Your Letter</span>
+          <span aria-hidden="true">💌</span>
+        </a>
+        <button
+          id="hero-confetti-btn"
+          type="button"
+          class="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase border border-[#d4af37]/50 bg-[#2c0710]/70 text-[#ead07c] hover:bg-[#4a0e1b] transition cursor-pointer"
+        >
+          Celebrate 2027 ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. LOVE LETTER SECTION (VINTAGE PARCHMENT CARD)
+         ========================================================= -->
+    <section id="letter" class="py-12 sm:py-20 flex flex-col items-center">
+      <div class="text-center mb-8">
+        <p class="uppercase tracking-[0.3em] text-[11px] text-[#ead07c] mb-2">
+          From My Heart
+        </p>
+        <h2 class="font-script text-5xl sm:text-6xl text-[#fdf6e3]">
+          For You, Vero
+        </h2>
+      </div>
+
+      <article class="paper-card w-full max-w-2xl rounded-2xl p-8 sm:p-12 md:p-14 relative overflow-hidden">
+        <!-- Decorative Corner Accent -->
+        <div class="absolute top-4 left-4 w-10 h-10 border-t-2 border-l-2 border-[#d4af37]/50 rounded-tl-lg pointer-events-none"></div>
+        <div class="absolute bottom-4 right-4 w-10 h-10 border-b-2 border-r-2 border-[#d4af37]/50 rounded-br-lg pointer-events-none"></div>
+
+        <p class="font-script text-4xl sm:text-5xl text-[#4a0e1b] mb-6">
+          My Dearest Vero,
+        </p>
+
+        <div class="font-serif-luxury text-base sm:text-lg leading-relaxed text-[#38151d]/95 space-y-5">
+          <p>
+            This year went by so fast, yet somehow every single good thing in it has your smile written all over it. From our silly faces and endless inside jokes to cozy cinema nights, quiet prayers, and random adventures together — you turned ordinary days into my favorite memories.
+          </p>
+          <p>
+            Thank you for being my safe place, my favorite laugh, and the person who makes every moment lighter just by being there. Every part of this year I want to keep has you right in the middle of it.
+          </p>
+          <p>
+            As we step into 2027, my only wish is to keep choosing each other, keep laughing at the smallest things, and keep building a lifetime of memories side by side.
+          </p>
+        </div>
+
+        <div class="mt-9 pt-6 border-t border-[#4a0e1b]/15 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[#4a0e1b]/70">
+              Always &amp; Forever
+            </p>
+            <p class="font-script text-3xl sm:text-4xl text-[#4a0e1b] mt-1">
+              Happy New Year, My Love
+            </p>
+          </div>
+          <span class="text-2xl select-none" aria-hidden="true">❤️</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         3. OUR SOUNDTRACK (SPOTIFY EMBED)
+         ========================================================= -->
+    <section id="music" class="py-12 sm:py-16 flex flex-col items-center">
+      <div class="text-center mb-8">
+        <p class="uppercase tracking-[0.3em] text-[11px] text-[#ead07c] mb-2">
+          Press Play
+        </p>
+        <h2 class="font-script text-4xl sm:text-5xl text-[#fdf6e3]">
+          Our Soundtrack
+        </h2>
+      </div>
+
+      <div class="wine-glass-card w-full max-w-2xl rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-6">
+        <div class="text-center">
+          <div class="inline-block px-3 py-0.5 rounded-full text-[10px] uppercase tracking-widest bg-[#d4af37]/15 text-[#ead07c] border border-[#d4af37]/30 mb-2">
+            Our Song
+          </div>
+          <h3 class="font-serif-luxury text-xl sm:text-2xl font-semibold text-[#fdf6e3]">
+            Baby Now That I've Found You
+          </h3>
+          <p class="text-xs sm:text-sm text-[#fdf6e3]/75 mt-0.5">
+            Ella Bright
+          </p>
+        </div>
+
+        <!-- Official Spotify Track Embed -->
+        <div class="w-full rounded-xl overflow-hidden border border-[#d4af37]/40 shadow-2xl bg-[#121212]">
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/3pnVh7sYDBQ9D2tkKAWnhs?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <a
+          href="https://open.spotify.com/track/3pnVh7sYDBQ9D2tkKAWnhs?si=43d8e7f425e74d74"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gold-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase"
+        >
+          <span>Open in Spotify</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. MEMORIES OF THE YEAR — 18 RANDOMIZED CAPTIONLESS POLAROIDS
+         ========================================================= -->
+    <section id="memories" class="py-14 sm:py-20">
+      <div class="text-center mb-8">
+        <p class="uppercase tracking-[0.3em] text-[11px] text-[#ead07c] mb-2">
+          Memories of the Year
+        </p>
+        <h2 class="font-script text-5xl sm:text-6xl text-[#fdf6e3]">
+          Moments We Kept
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-[#fdf6e3]/75 max-w-xl mx-auto">
+          18 Polaroid photo slots shuffled randomly on load. Click any card or drag &amp; drop a photo onto it — everything saves automatically in your browser.
+        </p>
+
+        <!-- View Mode Toggle, Shuffle & Bulk Photo Controls -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div class="inline-flex rounded-full p-1 bg-[#2c0710]/85 border border-[#d4af37]/35">
+            <button
+              id="view-carousel-btn"
+              type="button"
+              class="px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-medium transition bg-[#d4af37] text-[#2c0710] cursor-pointer"
+            >
+              Carousel
+            </button>
+            <button
+              id="view-grid-btn"
+              type="button"
+              class="px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-medium transition text-[#fdf6e3]/80 hover:text-[#fdf6e3] cursor-pointer"
+            >
+              View All Grid
+            </button>
+          </div>
+
+          <button
+            id="shuffle-photos-btn"
+            type="button"
+            class="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#2c0710]/75 hover:bg-[#4a0e1b] text-[#ead07c] border border-[#d4af37]/45 transition cursor-pointer"
+          >
+            Shuffle ↻
+          </button>
+
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-[#4a0e1b] hover:bg-[#5c1322] text-[#ead07c] border border-[#d4af37]/45 transition">
+            <span>Upload Photos / Add All Photos</span>
+            <input id="bulk-photo-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+
+          <button
+            id="clear-photos-btn"
+            type="button"
+            class="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium text-[#fdf6e3]/65 hover:text-[#fdf6e3] border border-[#fdf6e3]/20 hover:border-[#fdf6e3]/45 transition cursor-pointer"
+          >
+            Reset Slots
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden Single-Slot File Input -->
+      <input id="single-photo-input" type="file" accept="image/*" class="hidden" />
+
+      <!-- Slider / Grid Wrapper -->
+      <div class="relative">
+        <button
+          id="prev-memory-btn"
+          type="button"
+          aria-label="Previous memory"
+          class="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-20 w-11 h-11 rounded-full items-center justify-center bg-[#2c0710]/90 text-[#ead07c] border border-[#d4af37]/50 shadow-xl hover:bg-[#4a0e1b] transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <div
+          id="memories-track"
+          class="no-scrollbar flex gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory px-4 sm:px-10 py-8 scroll-smooth"
+        >
+          <!-- 18 Polaroid cards rendered via JavaScript -->
+        </div>
+
+        <button
+          id="next-memory-btn"
+          type="button"
+          aria-label="Next memory"
+          class="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-20 w-11 h-11 rounded-full items-center justify-center bg-[#2c0710]/90 text-[#ead07c] border border-[#d4af37]/50 shadow-xl hover:bg-[#4a0e1b] transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pagination Controls (Carousel Mode) -->
+      <div id="carousel-controls" class="mt-2 flex items-center justify-center gap-4">
+        <button
+          id="prev-memory-mobile"
+          type="button"
+          class="sm:hidden px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-[#d4af37]/45 bg-[#2c0710]/70 text-[#ead07c]"
+        >
+          Prev
+        </button>
+
+        <div id="memory-dots" class="flex flex-wrap items-center justify-center gap-1.5 max-w-xs sm:max-w-md"></div>
+
+        <button
+          id="next-memory-mobile"
+          type="button"
+          class="sm:hidden px-4 py-2 rounded-full text-xs uppercase tracking-wider border border-[#d4af37]/45 bg-[#2c0710]/70 text-[#ead07c]"
+        >
+          Next
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CLOSING FOOTER
+         ========================================================= -->
+    <footer class="pt-14 pb-10 text-center">
+      <div class="h-px w-full max-w-md mx-auto bg-gradient-to-r from-transparent via-[#d4af37]/50 to-transparent mb-12"></div>
+
+      <p class="font-script text-4xl sm:text-5xl text-[#ead07c] mb-2">
+        Made with love for Vero — Welcome 2027
+      </p>
+      <h2 class="font-serif-luxury text-3xl sm:text-5xl font-bold tracking-wide text-[#fdf6e3]">
+        Welcome 2027
+      </h2>
+      <p class="mt-3 text-sm text-[#fdf6e3]/75 max-w-md mx-auto">
+        Here’s to every laugh, every prayer, and every new memory waiting for us this year.
+      </p>
+
+      <div class="mt-8">
+        <button
+          id="footer-confetti-btn"
+          type="button"
+          class="gold-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase cursor-pointer"
+        >
+          <span>Replay Celebration</span>
+          <span aria-hidden="true">🥂</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       0. LIVE 2027 COUNTDOWN & LOCK CURTAIN
+       ========================================================================= */
+    (function initCountdown2027() {
+      // Midnight ending December 31, 2026 (start of January 1, 2027)
+      const target = new Date('2027-01-01T00:00:00').getTime();
+      const overlay = document.getElementById('countdown-lock-overlay');
+      const lockEls = {
+        days: document.getElementById('lock-days'),
+        hours: document.getElementById('lock-hours'),
+        minutes: document.getElementById('lock-minutes'),
+        seconds: document.getElementById('lock-seconds')
+      };
+      const heroEls = {
+        days: document.getElementById('cd-days'),
+        hours: document.getElementById('cd-hours'),
+        minutes: document.getElementById('cd-minutes'),
+        seconds: document.getElementById('cd-seconds')
+      };
+
+      const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+      function unlockSite() {
+        if (!overlay) return;
+        overlay.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function setValues(targetMap, parts) {
+        if (!targetMap.days) return;
+        targetMap.days.textContent = pad(parts.d);
+        targetMap.hours.textContent = pad(parts.h);
+        targetMap.minutes.textContent = pad(parts.m);
+        targetMap.seconds.textContent = pad(parts.s);
+      }
+
+      function updateCountdown() {
+        const diff = target - Date.now();
+
+        if (diff <= 0) {
+          const zero = { d: 0, h: 0, m: 0, s: 0 };
+          setValues(lockEls, zero);
+          setValues(heroEls, zero);
+          unlockSite();
+          return;
+        }
+
+        const parts = {
+          d: Math.floor(diff / (1000 * 60 * 60 * 24)),
+          h: Math.floor((diff / (1000 * 60 * 60)) % 24),
+          m: Math.floor((diff / (1000 * 60)) % 60),
+          s: Math.floor((diff / 1000) % 60)
+        };
+
+        setValues(lockEls, parts);
+        setValues(heroEls, parts);
+
+        if (overlay) {
+          overlay.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    /* =========================================================================
+       2. 18-SLOT RANDOMIZED CAPTIONLESS POLAROID GALLERY
+       ========================================================================= */
+    (function initMemoriesGallery() {
+      const STORAGE_KEY = 'vero_2027_memories_photos_v1';
+
+      // Default photo filenames matching the 18 uploaded images (no duplicates)
+      const defaultPhotos = [
+        'image_5cc37f.jpg',
+        'image_5cc39d.jpg',
+        'image_5cc3f7.jpg',
+        'image_5cc41d.jpg',
+        'image_5cc455.jpg',
+        'image_5cc6fe.jpg',
+        'image_5cc720.jpg',
+        'image_5cc744.jpg',
+        'image_5cc77e.jpg',
+        'image_5ccae5.jpg',
+        'image_5ccb1c.jpg',
+        'WhatsApp Image 2026-12-18 at 11.24.00 PM.jpeg',
+        'WhatsApp Image 2026-12-18 at 11.24.00 PM (1).jpeg',
+        'WhatsApp Image 2026-12-18 at 11.24.01 PM.jpeg',
+        'WhatsApp Image 2026-12-18 at 11.24.01 PM (1).jpeg',
+        'WhatsApp Image 2026-12-18 at 11.24.01 PM (2).jpeg',
+        'WhatsApp Image 2026-12-18 at 11.24.02 PM.jpeg',
+        'WhatsApp Image 2026-12-18 at 11.24.03 PM.jpg'
+      ];
+
+      const tilts = [
+        '-2.1deg', '1.8deg', '-1.6deg', '2.2deg', '-1.9deg', '1.5deg',
+        '-2.0deg', '1.9deg', '-1.4deg', '2.0deg', '-1.8deg', '1.7deg',
+        '-2.2deg', '1.4deg', '-1.6deg', '2.1deg', '-1.5deg', '1.8deg'
+      ];
+
+      const totalSlots = defaultPhotos.length;
+      let displayOrder = Array.from({ length: totalSlots }, (_, i) => i);
+
+      function shuffleOrder() {
+        for (let i = displayOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [displayOrder[i], displayOrder[j]] = [displayOrder[j], displayOrder[i]];
+        }
+      }
+      shuffleOrder();
+
+      let savedPhotos = {};
+      try {
+        savedPhotos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        savedPhotos = {};
+      }
+
+      const track = document.getElementById('memories-track');
+      const dotsContainer = document.getElementById('memory-dots');
+      const carouselControls = document.getElementById('carousel-controls');
+      const prevBtn = document.getElementById('prev-memory-btn');
+      const nextBtn = document.getElementById('next-memory-btn');
+      const singleInput = document.getElementById('single-photo-input');
+      const bulkInput = document.getElementById('bulk-photo-input');
+      const viewCarouselBtn = document.getElementById('view-carousel-btn');
+      const viewGridBtn = document.getElementById('view-grid-btn');
+      const shuffleBtn = document.getElementById('shuffle-photos-btn');
+      const clearBtn = document.getElementById('clear-photos-btn');
+
+      let activeSlotIndex = null;
+      let viewMode = 'carousel';
+
+      function persistPhotos() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPhotos));
+        } catch {
+          showToast('Browser storage full — photo shown for this session.');
+        }
+      }
+
+      function readImageFile(file, callback) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => callback(ev.target.result);
+        reader.readAsDataURL(file);
+      }
+
+      function renderPlaceholderSVG() {
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center relative" style="background: linear-gradient(145deg, #4a0e1b 0%, #2c0710 100%);">
+            <div class="absolute inset-2 border border-[#d4af37]/30 rounded-[2px] pointer-events-none"></div>
+            <svg viewBox="0 0 80 80" class="w-14 h-14 text-[#ead07c] opacity-90 mb-2">
+              <circle cx="40" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M40 52s-14-8.5-14-18.5a7.5 7.5 0 0 1 14-4.2 7.5 7.5 0 0 1 14 4.2C54 43.5 40 52 40 52z" fill="currentColor" opacity="0.88"/>
+            </svg>
+            <span class="mt-1 text-[11px] text-[#fdf6e3]/75 leading-snug">Click or drop photo here</span>
+          </div>
+        `;
+      }
+
+      function renderGallery() {
+        track.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        if (viewMode === 'grid') {
+          track.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 px-2 sm:px-4 py-6';
+          carouselControls.classList.add('hidden');
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          prevBtn.classList.remove('sm:flex');
+          nextBtn.classList.remove('sm:flex');
+        } else {
+          track.className = 'no-scrollbar flex gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory px-4 sm:px-10 py-8 scroll-smooth';
+          carouselControls.classList.remove('hidden');
+          prevBtn.classList.add('sm:flex');
+          nextBtn.classList.add('sm:flex');
+        }
+
+        displayOrder.forEach((slotIndex, pos) => {
+          const card = document.createElement('div');
+          card.className =
+            viewMode === 'grid'
+              ? 'polaroid p-3 pb-10 cursor-pointer select-none mx-auto w-full max-w-[300px]'
+              : 'polaroid p-3 pb-10 cursor-pointer select-none shrink-0 w-[78vw] sm:w-[270px] snap-center';
+          card.style.transform = `rotate(${tilts[pos % tilts.length]})`;
+
+          const photoData = savedPhotos[slotIndex] || defaultPhotos[slotIndex];
+          card.innerHTML = `
+            <div class="w-full aspect-[4/5] rounded-sm overflow-hidden relative bg-[#2c0710]">
+              <img
+                src="${photoData}"
+                alt="Memory"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="w-full h-full hidden flex-col items-center justify-center p-4 text-center relative" style="background: linear-gradient(145deg, #4a0e1b 0%, #2c0710 100%);">
+                <div class="absolute inset-2 border border-[#d4af37]/30 rounded-[2px] pointer-events-none"></div>
+                <svg viewBox="0 0 80 80" class="w-14 h-14 text-[#ead07c] opacity-90 mb-2">
+                  <circle cx="40" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <path d="M40 52s-14-8.5-14-18.5a7.5 7.5 0 0 1 14-4.2 7.5 7.5 0 0 1 14 4.2C54 43.5 40 52 40 52z" fill="currentColor" opacity="0.88"/>
+                </svg>
+                <span class="mt-1 text-[11px] text-[#fdf6e3]/75 leading-snug">Click or drop photo here</span>
+              </div>
+            </div>
+          `;
+
+          // Click to upload/replace photo
+          card.addEventListener('click', () => {
+            activeSlotIndex = slotIndex;
+            singleInput.value = '';
+            singleInput.click();
+          });
+
+          // Drag and drop onto card
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            card.classList.add('drag-over');
+          });
+          card.addEventListener('dragleave', () => {
+            card.classList.remove('drag-over');
+          });
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            card.classList.remove('drag-over');
+            const file = e.dataTransfer?.files?.[0];
+            readImageFile(file, (dataUrl) => {
+              savedPhotos[slotIndex] = dataUrl;
+              persistPhotos();
+              renderGallery();
+              showToast('Photo saved!');
+            });
+          });
+
+          track.appendChild(card);
+
+          if (viewMode === 'carousel') {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.ariaLabel = `Go to photo ${pos + 1}`;
+            dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+              pos === 0 ? 'w-5 bg-[#ead07c]' : 'w-1.5 bg-[#fdf6e3]/30 hover:bg-[#fdf6e3]/60'
+            }`;
+            dot.addEventListener('click', () => {
+              card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+            dotsContainer.appendChild(dot);
+          }
+        });
+      }
+
+      // Single photo upload handler
+      singleInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (activeSlotIndex === null || !file) return;
+        readImageFile(file, (dataUrl) => {
+          savedPhotos[activeSlotIndex] = dataUrl;
+          persistPhotos();
+          renderGallery();
+          showToast('Photo saved!');
+        });
+      });
+
+      // Bulk photo upload handler
+      bulkInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).slice(0, totalSlots);
+        if (!files.length) return;
+        let loaded = 0;
+        files.forEach((file, idx) => {
+          readImageFile(file, (dataUrl) => {
+            savedPhotos[idx] = dataUrl;
+            loaded++;
+            if (loaded === files.length) {
+              persistPhotos();
+              renderGallery();
+              showToast(`Added ${loaded} photos to your keepsake!`);
+            }
+          });
+        });
+      });
+
+      // Shuffle button
+      shuffleBtn.addEventListener('click', () => {
+        shuffleOrder();
+        renderGallery();
+        showToast('Memories shuffled!');
+      });
+
+      // Reset all photo slots
+      clearBtn.addEventListener('click', () => {
+        savedPhotos = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {}
+        renderGallery();
+        showToast('Polaroid slots reset.');
+      });
+
+      // Toggle Carousel / Grid
+      viewCarouselBtn.addEventListener('click', () => {
+        viewMode = 'carousel';
+        viewCarouselBtn.className = 'px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-medium transition bg-[#d4af37] text-[#2c0710] cursor-pointer';
+        viewGridBtn.className = 'px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-medium transition text-[#fdf6e3]/80 hover:text-[#fdf6e3] cursor-pointer';
+        renderGallery();
+      });
+
+      viewGridBtn.addEventListener('click', () => {
+        viewMode = 'grid';
+        viewGridBtn.className = 'px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-medium transition bg-[#d4af37] text-[#2c0710] cursor-pointer';
+        viewCarouselBtn.className = 'px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-medium transition text-[#fdf6e3]/80 hover:text-[#fdf6e3] cursor-pointer';
+        renderGallery();
+      });
+
+      // Carousel scroll controls
+      const scrollAmount = () => (window.innerWidth < 640 ? window.innerWidth * 0.8 : 310);
+      prevBtn.addEventListener('click', () => track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => track.scrollBy({ left: scrollAmount(), behavior: 'smooth' }));
+      document.getElementById('prev-memory-mobile').addEventListener('click', () => track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' }));
+      document.getElementById('next-memory-mobile').addEventListener('click', () => track.scrollBy({ left: scrollAmount(), behavior: 'smooth' }));
+
+      // Active dot tracking
+      track.addEventListener('scroll', () => {
+        if (viewMode !== 'carousel') return;
+        const dots = Array.from(dotsContainer.children);
+        const cardWidth = track.scrollWidth / totalSlots;
+        const activeIndex = Math.min(
+          totalSlots - 1,
+          Math.max(0, Math.round(track.scrollLeft / cardWidth))
+        );
+        dots.forEach((dot, i) => {
+          dot.className = `h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+            i === activeIndex ? 'w-5 bg-[#ead07c]' : 'w-1.5 bg-[#fdf6e3]/30 hover:bg-[#fdf6e3]/60'
+          }`;
+        });
+      });
+
+      renderGallery();
+    })();
+
+    /* =========================================================================
+       3. TOAST FEEDBACK & CELEBRATION CONFETTI CANVAS
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2600);
+    }
+
+    (function initCelebrationCanvas() {
+      const canvas = document.getElementById('celebration-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ['#d4af37', '#f0d780', '#fdf6e3', '#b8324c', '#e6b89c'];
+      const sparkles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.8 + 0.5,
+        vy: Math.random() * 0.35 + 0.12,
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.7 + 0.2
+      }));
+
+      const confetti = [];
+
+      function launchConfetti(count = 110) {
+        for (let i = 0; i < count; i++) {
+          confetti.push({
+            x: Math.random() * width,
+            y: -20 - Math.random() * height * 0.35,
+            w: Math.random() * 8 + 4,
+            h: Math.random() * 5 + 3,
+            vx: (Math.random() - 0.5) * 3.2,
+            vy: Math.random() * 3.2 + 2.2,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.18,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1
+          });
+        }
+      }
+
+      const heroBtn = document.getElementById('hero-confetti-btn');
+      const footerBtn = document.getElementById('footer-confetti-btn');
+      if (heroBtn) {
+        heroBtn.addEventListener('click', () => {
+          launchConfetti(120);
+          showToast('Happy New Year 2027, Vero!');
+        });
+      }
+      if (footerBtn) {
+        footerBtn.addEventListener('click', () => {
+          launchConfetti(150);
+          showToast('Cheers to 2027!');
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const s of sparkles) {
+          s.y += s.vy;
+          s.x += s.vx;
+          if (s.y > height) {
+            s.y = -5;
+            s.x = Math.random() * width;
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(234, 208, 124, ${s.alpha})`;
+          ctx.fill();
+        }
+
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.vRot;
+          if (c.y > height + 30) {
+            confetti.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      tick();
+    })();
+  </script>
+</body>
+</html>
